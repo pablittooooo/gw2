@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pablittooooo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161B;
+    --ink-2:#1C1F26;
+    --ink-3:#23262F;
+    --paper:#F4EFE6;
+    --slate:#8A8FA0;
+    --amber:#FF7A29;
+    --amber-2:#FFB067;
+    --cyan:#35D0C0;
+    --live:#FF3B54;
+    --line: rgba(244,239,230,0.09);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(255,122,41,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(53,208,192,0.08), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .scanlines{
+    pointer-events:none;
+    position:fixed; inset:0;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0px,
+      rgba(0,0,0,0) 2px,
+      rgba(0,0,0,0.035) 3px
+    );
+    z-index:50;
+    mix-blend-mode:overlay;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px clamp(18px,5vw,56px);
+    background:rgba(20,22,27,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brandmark{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:26px;
+    letter-spacing:2px;
+    color:var(--paper);
+    display:flex; align-items:center; gap:10px;
+    cursor:pointer;
+    transition:color .2s ease;
+  }
+  .brandmark:hover{ color:var(--amber-2); }
+  .brandmark .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--live);
+    box-shadow:0 0 0 3px rgba(255,59,84,0.18);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:.45; transform:scale(.8);}
+  }
+  nav.tabs{
+    display:flex; gap:6px;
+    background:var(--ink-2);
+    padding:5px;
+    border:1px solid var(--line);
+    border-radius:6px;
+  }
+  nav.tabs button{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    padding:9px 18px;
+    background:transparent;
+    border:none;
+    color:var(--slate);
+    cursor:pointer;
+    border-radius:4px;
+    clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px);
+    transition: color .2s ease, background .2s ease;
+  }
+  nav.tabs button:hover{ color:var(--paper); }
+  nav.tabs button.active{
+    background:var(--amber);
+    color:#181008;
+  }
+
+  main{ max-width:1080px; margin:0 auto; padding:clamp(28px,6vw,64px) clamp(18px,5vw,56px) 80px; }
+  .page{ display:none; animation:fade .35s ease; }
+  .page.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- HOME ---------- */
+  .hero{ text-align:center; margin-bottom:40px; }
+  .hero .eyebrow{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--cyan); font-weight:600; margin-bottom:10px;
+  }
+  .hero h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(48px,10vw,96px);
+    line-height:.95;
+    margin:0;
+    letter-spacing:2px;
+    background:linear-gradient(180deg, var(--paper) 55%, var(--amber-2) 130%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero p{
+    color:var(--slate);
+    font-size:16px;
+    max-width:480px;
+    margin:14px auto 0;
+  }
+
+  .marquee-label{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--live); margin-bottom:14px;
+  }
+  .marquee-label .bar{
+    width:6px; height:6px; background:var(--live); border-radius:1px;
+    animation:pulse 1.4s infinite;
+  }
+
+  .cabinet{
+    position:relative;
+    background:linear-gradient(180deg, var(--ink-3), var(--ink-2));
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+    box-shadow: 0 0 0 1px rgba(255,122,41,0.06), 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .cabinet::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:10px;
+    padding:1px;
+    background:linear-gradient(135deg, rgba(255,122,41,0.35), rgba(53,208,192,0.15) 60%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events:none;
+  }
+  .twitch-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio: 16/9;
+    border-radius:6px;
+    overflow:hidden;
+    background:#000;
+  }
+  .twitch-frame iframe{ width:100%; height:100%; border:0; display:block; }
+
+  .cta-row{
+    display:flex; justify-content:center; margin-top:16px;
+  }
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--amber);
+    color:#181008;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    padding:12px 22px;
+    border-radius:4px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn-primary:hover{ background:var(--amber-2); transform:translateY(-1px); }
+
+  .section-heading{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--paper);
+    margin:56px 0 18px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .section-heading::after{
+    content:""; flex:1; height:1px; background:var(--line);
+  }
+
+  .social-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:12px;
+  }
+  .social-tile{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:20px 14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    text-align:center;
+    transition:transform .15s ease, border-color .2s ease, background .2s ease;
+  }
+  .social-tile:hover{
+    transform:translateY(-3px);
+    border-color:var(--tile-color, var(--amber));
+    background:var(--ink-3);
+  }
+  .badge{
+    width:44px; height:44px;
+    flex:none;
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--tile-color, var(--amber));
+  }
+  .badge svg{ width:24px; height:24px; }
+  .social-meta .name{ font-weight:600; font-size:13px; letter-spacing:.2px; }
+
+  footer{
+    text-align:center; padding:26px 18px 40px;
+    color:var(--slate); font-size:12px; letter-spacing:.3px;
+    border-top:1px solid var(--line);
+  }
+
+  /* ---------- DAILY CHECKLIST ---------- */
+  .checklist-head{ margin-bottom:22px; }
+  .checklist-head h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(34px,6vw,52px);
+    letter-spacing:1.5px;
+    margin:0 0 6px;
+  }
+  .checklist-head p{ color:var(--slate); margin:0; font-size:14px; }
+
+  .progress-wrap{
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px 18px;
+    margin-bottom:22px;
+  }
+  .progress-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:10px;
+    font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--slate);
+  }
+  .progress-top strong{ color:var(--paper); font-size:13px; }
+  .progress-track{
+    height:8px; border-radius:4px; background:var(--ink-3); overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--amber), var(--cyan));
+    border-radius:4px;
+    transition:width .35s ease;
+  }
+
+  .quest-table-wrap{
+    overflow-x:auto;
+    border:1px solid var(--line);
+    border-radius:8px;
+    margin-bottom:18px;
+  }
+  table.quest-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    min-width:720px;
+  }
+  table.quest-table thead th{
+    text-align:left;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--slate);
+    font-weight:600;
+    background:var(--ink-3);
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    position:sticky; top:0;
+  }
+  table.quest-table td{
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+    background:var(--ink-2);
+  }
+  table.quest-table tr:last-child td{ border-bottom:none; }
+  table.quest-table tr.done td{ background:var(--ink); }
+  .check-cell{ width:32px; }
+  .check{
+    width:20px; height:20px; flex:none;
+    border:2px solid var(--slate);
+    border-radius:3px;
+    clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+    cursor:pointer;
+    position:relative;
+    transition:border-color .15s ease, background .15s ease;
+    display:inline-block;
+  }
+  .check.done{ background:var(--amber); border-color:var(--amber); }
+  .check.done::after{
+    content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:#181008; font-weight:700;
+  }
+  .task-cell{ display:flex; align-items:center; gap:10px; min-width:220px; }
+  .task-name{ font-weight:600; font-size:13px; color:var(--paper); text-decoration:none; border-bottom:1px dotted var(--slate); }
+  .task-name:hover{ color:var(--cyan); border-bottom-color:var(--cyan); }
+  .task-name.done{ color:var(--slate); text-decoration:line-through; border-bottom:none; }
+  .addon-tag{
+    display:inline-block;
+    font-size:10.5px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--cyan);
+    white-space:nowrap;
+  }
+  .limit-cell{ text-align:center; color:var(--paper); font-weight:600; white-space:nowrap; }
+  .notes-cell{ color:var(--slate); font-size:12.5px; line-height:1.5; max-width:340px; }
+  .notes-cell a{ color:var(--cyan); text-decoration:underline; }
+  .notes-cell code{
+    background:var(--ink-3);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:1px 5px;
+    font-size:11.5px;
+    color:var(--amber-2);
+  }
+  .reset-row{ display:flex; justify-content:flex-end; }
+  .btn-ghost{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--slate);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:9px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .btn-ghost:hover{ border-color:var(--live); color:var(--live); }
+
+  .storage-note{
+    margin-top:26px; font-size:11.5px; color:var(--slate); text-align:center;
+  }
+
+  @media (max-width:560px){
+    header.top{ flex-direction:column; gap:12px; align-items:stretch; }
+    nav.tabs{ justify-content:center; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<header class="top">
+  <a href="#home" class="brandmark" id="brand-home-link"><span class="dot"></span> PABLITTOOOOO</a>
+  <nav class="tabs" role="tablist">
+    <button type="button" class="active" data-target="home" role="tab" aria-selected="true">Home</button>
+    <button type="button" data-target="checklist" role="tab" aria-selected="false">Daily checklist</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== HOME ===== -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="eyebrow">Streamer · Twitch</div>
+      <h1>PABLITTOOOOO</h1>
+      <p>Wpadaj na stream, obserwuj na socialach i bądź na bieżąco.</p>
+    </div>
+
+    <div class="marquee-label"><span class="bar"></span> Sprawdź, czy jestem live <span class="bar"></span></div>
+
+    <div class="cabinet">
+      <div class="twitch-frame">
+        <iframe
+          id="twitch-embed"
+          src=""
+          allowfullscreen
+          scrolling="no"
+          frameborder="0">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="https://twitch.tv/pablittooooo" target="_blank" rel="noopener">Otwórz na Twitchu →</a>
+    </div>
+
+    <div class="section-heading">Social media</div>
+    <div class="social-grid">
+
+      <a class="social-tile" style="--tile-color:#9146FF" href="https://twitch.tv/pablittooooo" target="_blank" rel="noopener">
+        <div class="badge" style="--tile-color:#9146FF">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 2L3 5.5V19h5v3l3-3h4l6-6V2H4.5zm15.5 10.5l-3.5 3.5h-4l-2.5 2.5V16H6V4h14v8.5z" fill="#fff"/><path d="M15 7h1.8v5H15V7zM10.4 7h1.8v5h-1.8V7z" fill="#fff"/></svg>
+        </div>
+        <div class="social-meta"><div class="name">Twitch</div></div>
+      </a>
+
+      <a class="social-tile" style="--tile-color:#FF3B4E" href="https://youtube.com/@pablittooooo" target="_blank" rel="noopener">
+        <div class="badge" style="--tile-color:#FF3B4E">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.7v1.5c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.7.2 7.5.2 7.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.5c0-1.8-.2-3.5-.2-3.5z" fill="#fff"/><path d="M9.8 14.5V8.8l5.4 2.9-5.4 2.8z" fill="#FF3B4E"/></svg>
+        </div>
+        <div class="social-meta"><div class="name">YouTube</div></div>
+      </a>
+
+      <a class="social-tile" style="--tile-color:#E1306C" href="https://instagram.com/pablittooooo_" target="_blank" rel="noopener">
+        <div class="badge" style="--tile-color:#E1306C">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff"/></svg>
+        </div>
+        <div class="social-meta"><div class="name">Instagram</div></div>
+      </a>
+
+      <a class="social-tile" style="--tile-color:#111318" href="https://tiktok.com/@pablittooooo_" target="_blank" rel="noopener">
+        <div class="badge" style="--tile-color:#111318">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 3c.4 2 1.7 3.4 3.7 3.7v2.6c-1.3.1-2.5-.3-3.7-1v6.4c0 3-2.4 5.3-5.4 5.3S5.7 17.7 5.7 14.7c0-2.9 2.3-5.2 5.1-5.3v2.7c-1.3.1-2.4 1.2-2.4 2.6 0 1.4 1.2 2.6 2.6 2.6 1.5 0 2.7-1.2 2.7-2.7V3h2.8z" fill="#fff"/></svg>
+        </div>
+        <div class="social-meta"><div class="name">TikTok</div></div>
+      </a>
+
+      <a class="social-tile" style="--tile-color:#5865F2" href="https://discord.com/invite/RRzwKNeHcP" target="_blank" rel="noopener">
+        <div class="badge" style="--tile-color:#5865F2">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.9 6.4A15.6 15.6 0 0 0 15.3 5c-.2.3-.4.7-.5 1a14.3 14.3 0 0 0-4.6 0c-.1-.3-.3-.7-.5-1a15.6 15.6 0 0 0-3.6 1.4C3.7 9.6 3.1 12.7 3.4 15.8a15.7 15.7 0 0 0 4.1 2.1c.3-.5.6-1 .9-1.5-.5-.2-1-.4-1.4-.7l.3-.3c2.7 1.3 5.6 1.3 8.3 0l.3.3c-.4.3-.9.5-1.4.7.3.5.6 1 .9 1.5a15.7 15.7 0 0 0 4.1-2.1c.4-3.6-.5-6.6-2.6-9.4zM9.7 13.9c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7zm5 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7z" fill="#fff"/></svg>
+        </div>
+        <div class="social-meta"><div class="name">Discord</div></div>
+      </a>
+
+      <a class="social-tile" style="--tile-color:#111318" href="https://x.com/pablittooooo_" target="_blank" rel="noopener">
+        <div class="badge" style="--tile-color:#111318">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l6.6 8.8L4.3 20h2.1l5.5-6.3 4.3 6.3H20l-6.9-9.3L19 4h-2.1l-5 5.8L8 4H4z" fill="#fff"/></svg>
+        </div>
+        <div class="social-meta"><div class="name">X</div></div>
+      </a>
+
+    </div>
+
+    <footer>© <span id="year"></span> pablittooooo — wszystkie linki prowadzą do oficjalnych profili.</footer>
+  </section>
+
+  <!-- ===== DAILY CHECKLIST ===== -->
+  <section id="checklist" class="page">
+    <div class="checklist-head">
+      <h2>Daily checklist</h2>
+      <p>Twoje codzienne questy. Odhacz, dodaj własne, wracaj jutro po nowe.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>Postęp dnia</span>
+        <strong id="progress-text">0 / 0</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="quest-table-wrap">
+      <table class="quest-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Zadanie</th>
+            <th>Wymagany dodatek</th>
+            <th>Limit</th>
+            <th>Notatki</th>
+          </tr>
+        </thead>
+        <tbody id="quest-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="reset-row">
+      <button type="button" class="btn-ghost" id="reset-day-btn">Nowy dzień (odznacz wszystko)</button>
+    </div>
+
+    <p class="storage-note">Lista zapisuje się lokalnie w Twojej przeglądarce (localStorage) — działa po wgraniu strony na własny hosting. W podglądzie artefaktu Claude może się nie zapisywać między sesjami.</p>
+  </section>
+
+</main>
+
+<script>
+  // ----- Tabs -----
+  const tabButtons = document.querySelectorAll('nav.tabs button');
+  const pages = document.querySelectorAll('.page');
+
+  function goToTab(target){
+    tabButtons.forEach(b=>{
+      const isActive = b.dataset.target === target;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  }
+
+  tabButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=> goToTab(btn.dataset.target));
+  });
+
+  document.getElementById('brand-home-link').addEventListener('click', (e)=>{
+    e.preventDefault();
+    goToTab('home');
+  });
+
+  // ----- Twitch embed (dynamic parent) -----
+  (function(){
+    const channel = 'pablittooooo';
+    let parent = window.location.hostname || 'localhost';
+    const knownParents = new Set([parent, 'localhost']);
+    const iframe = document.getElementById('twitch-embed');
+    const parentsParam = Array.from(knownParents).map(p=>`parent=${encodeURIComponent(p)}`).join('&');
+    iframe.src = `https://player.twitch.tv/?channel=${channel}&${parentsParam}&muted=true`;
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ----- Daily checklist -----
+  const STORAGE_KEY = 'pablitto_daily_checklist_v1';
+
+  const quests = [
+    {
+      id:'astral-acclaim',
+      name:'Astral Acclaim',
+      wiki:'https://wiki.guildwars2.com/wiki/Astral_Acclaim',
+      img:'https://wiki.guildwars2.com/images/thumb/a/a7/Astral_Acclaim.png/64px-Astral_Acclaim.png',
+      addon:'Core',
+      limit:'1',
+      notes:''
+    },
+    {
+      id:'lump-of-mithrillium',
+      name:'Lump of Mithrillium',
+      wiki:'https://wiki.guildwars2.com/wiki/Lump_of_Mithrillium',
+      img:'https://wiki.guildwars2.com/images/thumb/5/5b/Lump_of_Mithrillium.png/64px-Lump_of_Mithrillium.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Craft z kategorii Ectoplasm Refinement.'
+    },
+    {
+      id:'glob-of-elder-spirit-residue',
+      name:'Glob of Elder Spirit Residue',
+      wiki:'https://wiki.guildwars2.com/wiki/Glob_of_Elder_Spirit_Residue',
+      img:'https://wiki.guildwars2.com/images/thumb/9/93/Glob_of_Elder_Spirit_Residue.png/64px-Glob_of_Elder_Spirit_Residue.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Craft z kategorii Ectoplasm Refinement.'
+    },
+    {
+      id:'spool-of-thick-elonian-cord',
+      name:'Spool of Thick Elonian Cord',
+      wiki:'https://wiki.guildwars2.com/wiki/Spool_of_Thick_Elonian_Cord',
+      img:'https://wiki.guildwars2.com/images/thumb/e/ec/Spool_of_Thick_Elonian_Cord.png/64px-Spool_of_Thick_Elonian_Cord.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Craft z kategorii Ectoplasm Refinement.'
+    },
+    {
+      id:'spool-of-silk-weaving-thread',
+      name:'Spool of Silk Weaving Thread',
+      wiki:'https://wiki.guildwars2.com/wiki/Spool_of_Silk_Weaving_Thread',
+      img:'https://wiki.guildwars2.com/images/thumb/8/85/Spool_of_Silk_Weaving_Thread.png/64px-Spool_of_Silk_Weaving_Thread.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Craft z kategorii Ectoplasm Refinement.'
+    },
+    {
+      id:'psna',
+      name:'PSNA (Pact Supply Network Agent)',
+      wiki:'https://wiki.guildwars2.com/wiki/Pact_Supply_Network_Agent',
+      img:'https://wiki.guildwars2.com/images/thumb/3/3c/Pact_Supply_Network_Agent_map_icon.jpg/64px-Pact_Supply_Network_Agent_map_icon.jpg',
+      addon:'Core',
+      limit:'6',
+      notes:'Kopiujesz z <a href="https://wiki.guildwars2.com/wiki/Pact_Supply_Network_Agent" target="_blank" rel="noopener">wiki</a> 6 waypointów podświetlonych na żółto, odwiedzasz 6 NPC i kupujesz od nich za karmę Pact Scout\'s Mapping Materials.'
+    },
+    {
+      id:'gharr-eye-of-the-north',
+      name:'Gharr Leadclaw (Eye of the North)',
+      wiki:'https://wiki.guildwars2.com/wiki/Merchant',
+      img:'https://wiki.guildwars2.com/images/thumb/1/19/Merchant.png/64px-Merchant.png',
+      addon:'IBS',
+      limit:'2',
+      notes:'Kup od niego najbardziej wartościowe torby z materiałami.'
+    },
+    {
+      id:'gharr-arborstone',
+      name:'Gharr Leadclaw (Arborstone)',
+      wiki:'https://wiki.guildwars2.com/wiki/Merchant',
+      img:'https://wiki.guildwars2.com/images/thumb/1/19/Merchant.png/64px-Merchant.png',
+      addon:'End of Dragons',
+      limit:'5',
+      notes:'Kup od niego najbardziej wartościowe torby z materiałami.'
+    },
+    {
+      id:'gharr-wizards-tower',
+      name:"Gharr Leadclaw (Wizard's Tower)",
+      wiki:'https://wiki.guildwars2.com/wiki/Merchant',
+      img:'https://wiki.guildwars2.com/images/thumb/1/19/Merchant.png/64px-Merchant.png',
+      addon:'Secrets of the Obscure',
+      limit:'2',
+      notes:'Kup od niego najbardziej wartościowe torby z materiałami.'
+    },
+    {
+      id:'drizzlewood-material-donation',
+      name:'Drizzlewood Material Donation',
+      wiki:'https://wiki.guildwars2.com/wiki/United_Legions_Quaestor',
+      img:'https://wiki.guildwars2.com/images/thumb/8/8b/Kyra_Sharptracker.jpg/64px-Kyra_Sharptracker.jpg',
+      addon:'IBS',
+      limit:'1',
+      notes:'Jeśli masz materiały, kup wszystkie 5 commendation, warto. <code>[&amp;BGQMAAA=]</code> United Legions Quaestor.'
+    },
+    {
+      id:'cache-key',
+      name:'Cache Key',
+      wiki:'https://wiki.guildwars2.com/wiki/Cache_Key',
+      img:'https://wiki.guildwars2.com/images/thumb/3/38/Cache_Key.png/64px-Cache_Key.png',
+      addon:'IBS',
+      limit:'5',
+      notes:'Tylko 5 sztuk, jest najtaniej. <code>[&amp;BGQMAAA=]</code> United Legions Quaestor.'
+    },
+    {
+      id:'writ-of-dragons-end',
+      name:"Writ of Dragon's End",
+      wiki:"https://wiki.guildwars2.com/wiki/Writ_of_Dragon%27s_End",
+      img:"https://wiki.guildwars2.com/images/thumb/2/28/Writ_of_Dragon%27s_End.png/64px-Writ_of_Dragon%27s_End.png",
+      addon:'End of Dragons',
+      limit:'2',
+      notes:'Kupujesz jedną sztukę za karmę i 5 za 3 writy, za Imperial Favor nie kupuj. <code>[&amp;BKIMAAA=]</code> Dragon\'s End Peddler.'
+    },
+    {
+      id:'charged-quartz-crystal',
+      name:'Charged Quartz Crystal',
+      wiki:'https://wiki.guildwars2.com/wiki/Charged_Quartz_Crystal',
+      img:'https://wiki.guildwars2.com/images/thumb/6/60/Charged_Quartz_Crystal.png/64px-Charged_Quartz_Crystal.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Kup 25 Quartz Crystal i wymień je w HP.'
+    },
+    {
+      id:'homestead',
+      name:'Homestead',
+      wiki:'https://wiki.guildwars2.com/wiki/Homestead',
+      img:'https://wiki.guildwars2.com/images/thumb/1/18/Homestead.png/64px-Homestead.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Znajdź przez LFG kogoś, kto udostępnia chatę i zbierz wszystkie materiały.'
+    },
+    {
+      id:'ley-line-anomaly',
+      name:'Legendary Ley-Line Anomaly',
+      wiki:'https://wiki.guildwars2.com/wiki/Legendary_Ley-Line_Anomaly',
+      img:'https://wiki.guildwars2.com/images/thumb/6/67/Ley-Line_Anomaly_portrait.png/64px-Ley-Line_Anomaly_portrait.png',
+      addon:'Core',
+      limit:'1',
+      notes:'Drop Mystic Coin.'
+    },
+    {
+      id:'dragonstorm',
+      name:'Dragonstorm',
+      wiki:'https://wiki.guildwars2.com/wiki/Dragonstorm',
+      img:'https://wiki.guildwars2.com/images/thumb/5/56/Dragonstorm.png/64px-Dragonstorm.png',
+      addon:'IBS',
+      limit:'1',
+      notes:'2 golda dziennie + wartościowe materiały. <code>[&amp;BAkMAAA=]</code>'
+    }
+  ];
+
+  function loadDoneMap(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){ /* storage unavailable, fall back below */ }
+    return {};
+  }
+
+  function saveDoneMap(map){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); }
+    catch(e){ /* ignore if storage blocked */ }
+  }
+
+  let doneMap = loadDoneMap();
+
+  const tbodyEl = document.getElementById('quest-tbody');
+  const progressFill = document.getElementById('progress-fill');
+  const progressText = document.getElementById('progress-text');
+
+  function render(){
+    tbodyEl.innerHTML = '';
+    quests.forEach(q=>{
+      const isDone = !!doneMap[q.id];
+      const tr = document.createElement('tr');
+      tr.className = isDone ? 'done' : '';
+
+      const checkTd = document.createElement('td');
+      checkTd.className = 'check-cell';
+      const check = document.createElement('div');
+      check.className = 'check' + (isDone ? ' done' : '');
+      check.setAttribute('role','checkbox');
+      check.setAttribute('aria-checked', isDone ? 'true':'false');
+      check.tabIndex = 0;
+      check.addEventListener('click', ()=>{ doneMap[q.id] = !doneMap[q.id]; saveDoneMap(doneMap); render(); });
+      check.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); check.click(); } });
+      checkTd.appendChild(check);
+
+      const taskTd = document.createElement('td');
+      const taskCell = document.createElement('div');
+      taskCell.className = 'task-cell';
+      const name = document.createElement('a');
+      name.className = 'task-name' + (isDone ? ' done' : '');
+      name.textContent = q.name;
+      name.href = q.wiki;
+      name.target = '_blank';
+      name.rel = 'noopener';
+      taskCell.appendChild(name);
+      taskTd.appendChild(taskCell);
+
+      const addonTd = document.createElement('td');
+      const addonTag = document.createElement('span');
+      addonTag.className = 'addon-tag';
+      addonTag.textContent = q.addon;
+      addonTd.appendChild(addonTag);
+
+      const limitTd = document.createElement('td');
+      limitTd.className = 'limit-cell';
+      limitTd.textContent = q.limit;
+
+      const notesTd = document.createElement('td');
+      notesTd.className = 'notes-cell';
+      notesTd.innerHTML = q.notes || '—';
+
+      tr.appendChild(checkTd);
+      tr.appendChild(taskTd);
+      tr.appendChild(addonTd);
+      tr.appendChild(limitTd);
+      tr.appendChild(notesTd);
+      tbodyEl.appendChild(tr);
+    });
+
+    const total = quests.length;
+    const done = quests.filter(q=>doneMap[q.id]).length;
+    progressText.textContent = `${done} / ${total}`;
+    progressFill.style.width = total ? `${(done/total)*100}%` : '0%';
+  }
+
+  document.getElementById('reset-day-btn').addEventListener('click', ()=>{
+    doneMap = {};
+    saveDoneMap(doneMap); render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>
